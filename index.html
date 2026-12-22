@@ -1,0 +1,418 @@
+﻿
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sarfa.com - قريباً نطلق تجربة جديدة">
+<title>Sarfa.com | قريباً</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #00d6a0;
+    --blue: #00aaff;
+    --bg: #080d19;
+    --card: #111c2d;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.circle {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .18;
+}
+
+.circle.one {
+    background: #00d6a0;
+    top: -150px;
+    right: -100px;
+}
+
+.circle.two {
+    background: #006eff;
+    bottom: -150px;
+    left: -100px;
+}
+
+header {
+    position: relative;
+    z-index: 2;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 900;
+    direction: ltr;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg,var(--primary),var(--blue));
+    color: #071421;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.logo span:last-child {
+    color: white;
+}
+
+.logo span:last-child b {
+    color: var(--primary);
+}
+
+.status {
+    border: 1px solid #00d6a044;
+    background: #00d6a012;
+    padding: 8px 17px;
+    border-radius: 30px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px 80px;
+}
+
+.tag {
+    background: #ffffff0b;
+    border: 1px solid #ffffff18;
+    border-radius: 30px;
+    padding: 10px 22px;
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease;
+}
+
+h1 {
+    font-size: clamp(42px,8vw,78px);
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    animation: fadeUp 1.2s ease;
+}
+
+h1 span {
+    background: linear-gradient(90deg,#00d6a0,#00aaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    color: #9baabd;
+    max-width: 540px;
+    line-height: 2.2;
+    font-size: 16px;
+    margin-bottom: 35px;
+    animation: fadeUp 1.4s ease;
+}
+
+.count-title {
+    font-size: 14px;
+    color: #aebdce;
+    margin-bottom: 17px;
+}
+
+.countdown {
+    display: flex;
+    gap: 13px;
+    direction: ltr;
+    margin-bottom: 38px;
+}
+
+.time {
+    background: linear-gradient(145deg,#142237,#0c1626);
+    border: 1px solid #263a51;
+    width: 95px;
+    padding: 15px 5px;
+    border-radius: 17px;
+    transition: .3s;
+}
+
+.time:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.time strong {
+    display: block;
+    font-size: 31px;
+    color: var(--primary);
+}
+
+.time small {
+    color: #8595a9;
+    font-size: 12px;
+}
+
+.progress-area {
+    width: 100%;
+    max-width: 420px;
+    text-align: right;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #9baabd;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: #1b293a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg,var(--blue),var(--primary));
+    border-radius: 20px;
+    animation: progress 2s ease;
+}
+
+.message {
+    margin-top: 35px;
+    color: #9baabd;
+    font-size: 14px;
+}
+
+.message strong {
+    color: var(--primary);
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+    color: #63748b;
+    font-size: 12px;
+    line-height: 2;
+    border-top: 1px solid #ffffff0b;
+}
+
+footer span {
+    color: var(--primary);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes progress {
+    from { width: 0; }
+    to { width: 75%; }
+}
+
+@media(max-width:500px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .time {
+        width: 75px;
+        padding: 12px 3px;
+    }
+
+    .time strong {
+        font-size: 25px;
+    }
+
+    .countdown {
+        gap: 7px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+</div>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">S</div>
+        <span>SARFA<b>.COM</b></span>
+    </div>
+
+    <div class="status">● قريباً</div>
+</header>
+
+<main>
+
+    <div class="tag">✦ نعمل من أجلكم ✦</div>
+
+    <h1>
+        شيء مميز<br>
+        <span>قادم قريباً!</span>
+    </h1>
+
+    <p class="description">
+        أهلاً بك في Sarfa.com
+        <br>
+        نحن نعمل حالياً على تجهيز موقعنا لنقدم لكم
+        تجربة مميزة ومختلفة تماماً.
+        <br>
+        ترقبوا انطلاقتنا قريباً!
+    </p>
+
+    <div class="count-title">⏳ العد التنازلي للإطلاق</div>
+
+    <div class="countdown" id="countdown">
+
+        <div class="time">
+            <strong id="days">00</strong>
+            <small>يوم</small>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <small>ساعة</small>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <small>دقيقة</small>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <small>ثانية</small>
+        </div>
+
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <span>نسبة تجهيز الموقع</span>
+            <span>75%</span>
+        </div>
+
+        <div class="progress">
+            <span></span>
+        </div>
+    </div>
+
+    <div class="message">
+        🚀 استعدوا للانطلاقة.. <strong>SARFA.COM</strong>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 SARFA.COM - جميع الحقوق محفوظة</p>
+    <p>Designed & Developed with ❤️</p>
+</footer>
+
+<script>
+// موعد إطلاق الموقع
+const launchDate = new Date("2027-01-15T12:00:00").getTime();
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const distance = launchDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerHTML =
+            "<h2>🚀 انطلق الموقع!</h2>";
+        return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance / 3600000) % 24);
+    const minutes = Math.floor((distance / 60000) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2,"0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2,"0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
